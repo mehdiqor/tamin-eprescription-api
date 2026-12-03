@@ -1,0 +1,20 @@
+{
+  "name": "tamin-api-tools",
+  "interface": {
+    "displayName": "Tamin API Tools"
+  },
+  "plugins": [
+    {
+      "name": "tamin-api",
+      "source": {
+        "source": "local",
+        "path": "./plugins/tamin-api"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

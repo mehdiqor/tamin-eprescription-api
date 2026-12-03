@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tamin-api",
+  "version": "1.0.0",
+  "description": "Developer guidance for integrating with the Iran Social Security Organization e-prescription APIs."
+}

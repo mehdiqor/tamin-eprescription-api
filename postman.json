@@ -1,0 +1,3256 @@
+{
+  "info": {
+    "_postman_id": "b08772dc-88b4-43e4-bc3d-3bfcc5dc8243",
+    "name": "TaminNoskhehNevisi",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "24390117"
+  },
+  "item": [
+    {
+      "name": "TaminToken2",
+      "item": [
+        {
+          "name": "Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": []
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": true,
+            "disableUrlEncoding": false,
+            "disableCookies": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "code",
+                  "value": "{{code}}"
+                },
+                {
+                  "key": "code_verifier",
+                  "value": "{{code_verifier}}"
+                },
+                {
+                  "key": "grant_type",
+                  "value": "authorization_code"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{client_id}}"
+                },
+                {
+                  "key": "redirect_uri",
+                  "value": "{{redirect_uri}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://account-pilot.tamin.ir/auth/server/token",
+              "protocol": "https",
+              "host": [
+                "account-pilot",
+                "tamin",
+                "ir"
+              ],
+              "path": [
+                "auth",
+                "server",
+                "token"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Authorize",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": []
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": true,
+            "disableUrlEncoding": false,
+            "disableCookies": false
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://account-pilot.tamin.ir/auth/server/authorize?redirect_uri={{redirect_uri}}&response_type=code&client_id={{client_id}}&code_challenge={{code_challenge}}&code_challenge_method=S256",
+              "host": [
+                "account-pilot",
+                "tamin",
+                "ir"
+              ],
+              "path": [
+                "auth",
+                "server",
+                "authorize"
+              ],
+              "query": [
+                {
+                  "key": "redirect_uri",
+                  "value": "{{redirect_uri}}"
+                },
+                {
+                  "key": "response_type",
+                  "value": "code"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{client_id}}"
+                },
+                {
+                  "key": "code_challenge",
+                  "value": "{{code_challenge}}"
+                },
+                {
+                  "key": "code_challenge_method",
+                  "value": "S256"
+                }
+              ],
+              "protocol": "https"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "signout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": []
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": true,
+            "disableUrlEncoding": false,
+            "disableCookies": false
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://account-pilot.tamin.ir/auth/signout?=",
+              "protocol": "https",
+              "host": [
+                "account-pilot",
+                "tamin",
+                "ir"
+              ],
+              "path": [
+                "auth",
+                "signout"
+              ],
+              "query": [
+                {
+                  "key": "",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RefreshToken",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": []
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": true,
+            "disableUrlEncoding": false,
+            "disableCookies": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "code",
+                  "value": "{{code}}"
+                },
+                {
+                  "key": "code_verifier",
+                  "value": "{{code_verifier}}"
+                },
+                {
+                  "key": "grant_type",
+                  "value": "authorization_code"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{client_id}}"
+                },
+                {
+                  "key": "redirect_uri",
+                  "value": "{{redirect_uri}}"
+                },
+                {
+                  "key": "audience",
+                  "value": "{{audience}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://account-pilot.tamin.ir/auth/server/v2/token",
+              "protocol": "https",
+              "host": [
+                "account-pilot",
+                "tamin",
+                "ir"
+              ],
+              "path": [
+                "auth",
+                "server",
+                "v2",
+                "token"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "نسخه نویسی",
+      "item": [
+        {
+          "name": "NoskheNevisi",
+          "item": [
+            {
+              "name": "کارتابل پرستاری",
+              "item": [
+                {
+                  "name": "ثبت اقدام روی نسخه پرستاری",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": []
+                      }
+                    }
+                  ],
+                  "protocolProfileBehavior": {
+                    "followRedirects": true,
+                    "disableUrlEncoding": false,
+                    "disableCookies": false
+                  },
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"noteDetailsEprscIds\": [\n    0\n  ],\n  \"nurseNationalCode\": \"{{nurseNationalCode}}\",\n  \"siamId\": \"{{siamId}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "https://ep-test.tamin.ir/ep/api/v2/cartable-nurse/save",
+                      "protocol": "https",
+                      "host": [
+                        "ep-test",
+                        "tamin",
+                        "ir"
+                      ],
+                      "path": [
+                        "ep",
+                        "api",
+                        "v2",
+                        "cartable-nurse",
+                        "save"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "سرویس واکشی نسخ پرستاری درمانگاه",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": []
+                      }
+                    }
+                  ],
+                  "protocolProfileBehavior": {
+                    "followRedirects": true,
+                    "disableUrlEncoding": false,
+                    "disableCookies": false
+                  },
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "https://ep-test.tamin.ir/api/v2/cartable-nurse/get-all/{siamId}/{nationalCode}",
+                      "protocol": "https",
+                      "host": [
+                        "ep-test",
+                        "tamin",
+                        "ir"
+                      ],
+                      "path": [
+                        "api",
+                        "v2",
+                        "cartable-nurse",
+                        "get-all",
+                        "{siamId}",
+                        "{nationalCode}"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "سرویس های ارجاع",
+              "item": [
+                {
+                  "name": "واکشی نسخه ارجاع",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": []
+                      }
+                    }
+                  ],
+                  "protocolProfileBehavior": {
+                    "followRedirects": true,
+                    "disableUrlEncoding": false,
+                    "disableCookies": false
+                  },
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{token}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "https://ep-test.tamin.ir/api/v2/ep/findNoteReferral/{{nationalCode}}/{{medicalCouncilNumber}}/{{trackingCode}}",
+                      "protocol": "https",
+                      "host": [
+                        "ep-test",
+                        "tamin",
+                        "ir"
+                      ],
+                      "path": [
+                        "api",
+                        "v2",
+                        "ep",
+                        "findNoteReferral",
+                        "{{nationalCode}}",
+                        "{{medicalCouncilNumber}}",
+                        "{{trackingCode}}"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "سرویس دریافت لیست نسخ ارجاعی دارای بازخورد پزشک در  3روز اخیر",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": []
+                      }
+                    }
+                  ],
+                  "protocolProfileBehavior": {
+                    "followRedirects": true,
+                    "disableUrlEncoding": false,
+                    "disableCookies": false
+                  },
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{token}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "https://ep-test.tamin.ir/api/v2/referral/referredList/{{nationalCode}}",
+                      "protocol": "https",
+                      "host": [
+                        "ep-test",
+                        "tamin",
+                        "ir"
+                      ],
+                      "path": [
+                        "api",
+                        "v2",
+                        "referral",
+                        "referredList",
+                        "{{nationalCode}}"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "سرویس دریافت لیست نسخ بازخورد ارجاع ثبت شده",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": []
+                      }
+                    }
+                  ],
+                  "protocolProfileBehavior": {
+                    "followRedirects": true,
+                    "disableUrlEncoding": false,
+                    "disableCookies": false
+                  },
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{token}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "https://ep-test.tamin.ir/api/noteDetailsReferral/forward/{{referralId}}",
+                      "protocol": "https",
+                      "host": [
+                        "ep-test",
+                        "tamin",
+                        "ir"
+                      ],
+                      "path": [
+                        "api",
+                        "noteDetailsReferral",
+                        "forward",
+                        "{{referralId}}"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "واکشی تعداد نسخ ارجاعی باز",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": []
+                      }
+                    }
+                  ],
+                  "protocolProfileBehavior": {
+                    "followRedirects": true,
+                    "disableUrlEncoding": false,
+                    "disableCookies": false
+                  },
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{token}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "https://ep-test.tamin.ir/api/v2/referral/count/{{nationalCode}}/{{medicalCouncilNumber}}",
+                      "protocol": "https",
+                      "host": [
+                        "ep-test",
+                        "tamin",
+                        "ir"
+                      ],
+                      "path": [
+                        "api",
+                        "v2",
+                        "referral",
+                        "count",
+                        "{{nationalCode}}",
+                        "{{medicalCouncilNumber}}"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "سرویس فراخوانی نسخ باز ارجاعی بیمار توسط منشی",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": []
+                      }
+                    }
+                  ],
+                  "protocolProfileBehavior": {
+                    "followRedirects": true,
+                    "disableUrlEncoding": false,
+                    "disableCookies": false
+                  },
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{token}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "https://ep-test.tamin.ir/api/v2/referral/count/{{nationalCode}}",
+                      "protocol": "https",
+                      "host": [
+                        "ep-test",
+                        "tamin",
+                        "ir"
+                      ],
+                      "path": [
+                        "api",
+                        "v2",
+                        "referral",
+                        "count",
+                        "{{nationalCode}}"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "سرویس واکشی نسخه ارجاع ثبت شده بیمار",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": []
+                      }
+                    }
+                  ],
+                  "protocolProfileBehavior": {
+                    "followRedirects": true,
+                    "disableUrlEncoding": false,
+                    "disableCookies": false
+                  },
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{token}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "https://ep-test.tamin.ir/api/cartablenoteDetailsReferral/{{doctorNationalCode}}/{{patientNationalCode}}/{{trackingCode}}",
+                      "protocol": "https",
+                      "host": [
+                        "ep-test",
+                        "tamin",
+                        "ir"
+                      ],
+                      "path": [
+                        "api",
+                        "cartablenoteDetailsReferral",
+                        "{{doctorNationalCode}}",
+                        "{{patientNationalCode}}",
+                        "{{trackingCode}}"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "سرویس دریافت جزئیات بازخورد ارجاع ثبت شده",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": []
+                      }
+                    }
+                  ],
+                  "protocolProfileBehavior": {
+                    "followRedirects": true,
+                    "disableUrlEncoding": false,
+                    "disableCookies": false
+                  },
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{token}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "https://ep-test.tamin.ir/api/noteDetailsReferral/noteheads/{{referralRecordId}}/{{masterParentId}}",
+                      "protocol": "https",
+                      "host": [
+                        "ep-test",
+                        "tamin",
+                        "ir"
+                      ],
+                      "path": [
+                        "api",
+                        "noteDetailsReferral",
+                        "noteheads",
+                        "{{referralRecordId}}",
+                        "{{masterParentId}}"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "واکشی سایر نسخ ارجاعی",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": []
+                      }
+                    }
+                  ],
+                  "protocolProfileBehavior": {
+                    "followRedirects": true,
+                    "disableUrlEncoding": false,
+                    "disableCookies": false
+                  },
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{token}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "https://ep-test.tamin.ir/api/v2/ep/findNoteReferral/{{masterId}}/{{nationalCode}}",
+                      "protocol": "https",
+                      "host": [
+                        "ep-test",
+                        "tamin",
+                        "ir"
+                      ],
+                      "path": [
+                        "api",
+                        "v2",
+                        "ep",
+                        "findNoteReferral",
+                        "{{masterId}}",
+                        "{{nationalCode}}"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "سرویس های دندانپزشکی",
+              "item": [
+                {
+                  "name": "خدمات و مراقبت های سلامت بدون شماره دندان",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": []
+                      }
+                    }
+                  ],
+                  "protocolProfileBehavior": {
+                    "followRedirects": true,
+                    "disableUrlEncoding": false,
+                    "disableCookies": false
+                  },
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{token}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "https://ep-test.tamin.ir/api/v2/ws-dentist-base/find-dentist-service-name-without-tooth/{{serviceGroup}}",
+                      "protocol": "https",
+                      "host": [
+                        "ep-test",
+                        "tamin",
+                        "ir"
+                      ],
+                      "path": [
+                        "api",
+                        "v2",
+                        "ws-dentist-base",
+                        "find-dentist-service-name-without-tooth",
+                        "{{serviceGroup}}"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "خدمات دندانپزشکی با شماره دندان",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": []
+                      }
+                    }
+                  ],
+                  "protocolProfileBehavior": {
+                    "followRedirects": true,
+                    "disableUrlEncoding": false,
+                    "disableCookies": false
+                  },
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "https://ep-test.tamin.ir/api/v2/ws-dentist-base/find-dentist-service-name-by-tooth/{{toothId}}/{{patientNationalCode}}/{{serviceGroup}}",
+                      "protocol": "https",
+                      "host": [
+                        "ep-test",
+                        "tamin",
+                        "ir"
+                      ],
+                      "path": [
+                        "api",
+                        "v2",
+                        "ws-dentist-base",
+                        "find-dentist-service-name-by-tooth",
+                        "{{toothId}}",
+                        "{{patientNationalCode}}",
+                        "{{serviceGroup}}"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "سرویس یررسی قواعد دندانپزشکی",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": []
+                      }
+                    }
+                  ],
+                  "protocolProfileBehavior": {
+                    "followRedirects": true,
+                    "disableUrlEncoding": false,
+                    "disableCookies": false
+                  },
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{token}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"srvId\": {\n    \"srvType\": {\n      \"srvType\": \"17\"\n    },\n    \"srvCode\": \"0000840462\"\n  },\n  \"patientId\": \"{{patientId}}\",\n  \"docId\": \"{{docId}}\",\n  \"toothId\": \"22\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "https://ep-test.tamin.ir/api/v2/check-rules-in-detail",
+                      "protocol": "https",
+                      "host": [
+                        "ep-test",
+                        "tamin",
+                        "ir"
+                      ],
+                      "path": [
+                        "api",
+                        "v2",
+                        "check-rules-in-detail"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "check-rules-in-detail",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"srvId\": {\n    \"srvType\": {\n      \"srvType\": \"17\"\n    },\n    \"srvCode\": \"0000840462\"\n  },\n  \"patientId\": \"{{patientId}}\",\n  \"docId\": \"{{docId}}\",\n  \"toothId\": \"12\",\n  \"allGridData\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"17\"\n        },\n        \"srvCode\": \"00000D1352\"\n      },\n      \"toothId\": \"12\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/check-rules-in-detail",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "check-rules-in-detail"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "نسخه دارو",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"mobile\": \"{{mobile}}\",\n  \"prescType\": {\n    \"prescTypeId\": 1\n  },\n  \"prescDate\": \"14050520\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"comments\": \"\",\n  \"expireDate\": \"14030102\",\n  \"clientId\": \"{{clientId}}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"01\"\n        },\n        \"srvCode\": \"00007\"\n      },\n      \"srvQty\": 50,\n      \"timesAday\": {\n        \"drugAmntId\": 174\n      },\n      \"repeat\": null,\n      \"dateDO\": null,\n      \"drugInstruction\": {\n        \"drugInstId\": 61\n      },\n      \"dose\": 14\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "نسخه فیزیوتراپی",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"mobile\": \"{{mobile}}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"14030728\",\n  \"expireDate\": \"14030922\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{clientId}}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"13\"\n        },\n        \"srvCode\": \"901694-000\"\n      },\n      \"srvQty\": 1,\n      \"illnessId\": \"2\",\n      \"planId\": \"1\",\n      \"dateDO\": \"14021202\"\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"13\"\n        },\n        \"srvCode\": \"901695-000\"\n      },\n      \"srvQty\": 1,\n      \"illnessId\": \"2\",\n      \"planId\": \"1,2\"\n    }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "My Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://darmanapi.tamin.ir/api/ParaClinic/ParaEPresc/RequestList?parID={{parID}}&patientNationalCode={{patientNationalCode}}&trackingCode={{trackingCode}}",
+                  "protocol": "https",
+                  "host": [
+                    "darmanapi",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "ParaClinic",
+                    "ParaEPresc",
+                    "RequestList"
+                  ],
+                  "query": [
+                    {
+                      "key": "parID",
+                      "value": "{{parID}}"
+                    },
+                    {
+                      "key": "patientNationalCode",
+                      "value": "{{patientNationalCode}}"
+                    },
+                    {
+                      "key": "trackingCode",
+                      "value": "{{trackingCode}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "خدمات",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"mobile\": \"{{mobile}}\",\n  \"prescType\": {\n    \"prescTypeId\": 5\n  },\n  \"prescDate\": \"14050324\",\n  \"expireDate\": \"14031208\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"clientId\": \"{{clientId}}\",\n  \"comments\": \"\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"17\"\n        },\n        \"srvCode\": \"0000204555\"\n      },\n      \"isDentalService\": \"0\",\n      \"srvQty\": 1\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "نسخه سونوگرافی",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"mobile\": \"{{mobile}}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"14050209\",\n  \"expireDate\": \"14030921\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{clientId}}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"4\"\n        },\n        \"srvCode\": \"025002-700\"\n      },\n      \"srvQty\": 2\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "نسخه پزشکی هسته ای",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"mobile\": \"{{mobile}}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"14030728\",\n  \"expireDate\": \"14030102\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{clientId}}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"7\"\n        },\n        \"srvCode\": \"024888-100\"\n      },\n      \"srvQty\": 1,\n      \"dateDo\": \"14030823\"\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"7\"\n        },\n        \"srvCode\": \"039818-000\"\n      },\n      \"srvQty\": 1\n    }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "نسخه ام آر آی",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"mobile\": \"{{mobile}}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"14050504\",\n  \"expireDate\": \"14030921\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{clientId}}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"6\"\n        },\n        \"srvCode\": \"036226-900\"\n      },\n      \"srvQty\": 1\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"6\"\n        },\n        \"srvCode\": \"080504-400\"\n      },\n      \"srvQty\": 1\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"6\"\n        },\n        \"srvCode\": \"024587-800\"\n      },\n      \"srvQty\": 1,\n      \"dateDO\": \"14030821\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "سرویس واکشی نسخه خدمات ارجاعی",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/ep/{{pathValue1}}/{{pathValue2}}/{{pathValue3}}/{{pathValue4}}/detail",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "ep",
+                    "{{pathValue1}}",
+                    "{{pathValue2}}",
+                    "{{pathValue3}}",
+                    "{{pathValue4}}",
+                    "detail"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "نسخه تراکم استخوان",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"mobile\": \"{{mobile}}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"14030723\",\n  \"expireDate\": \"14030102\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{clientId}}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"14\"\n        },\n        \"srvCode\": \"046383-600\"\n      },\n      \"srvQty\": 1,\n      \"dateDo\": \"14030823\"\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"14\"\n        },\n        \"srvCode\": \"700915-000\"\n      },\n      \"srvQty\": 1\n    }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "My Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "http://darmanapi.tamin.ir/api/Clinic/Prescription/DeviceMark?clinicID={{clinicID}}",
+                  "protocol": "http",
+                  "host": [
+                    "darmanapi",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "Clinic",
+                    "Prescription",
+                    "DeviceMark"
+                  ],
+                  "query": [
+                    {
+                      "key": "clinicID",
+                      "value": "{{clinicID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "نسخه دندانپزسکی بدون دندان (Copy)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"mobile\": \"{{mobile}}\",\n  \"prescType\": {\n    \"prescTypeId\": 5\n  },\n  \"prescDate\": \"14050324\",\n  \"expireDate\": \"14021203\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"clientId\": \"{{clientId}}\",\n  \"comments\": \"\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"17\"\n        },\n        \"srvCode\": \"00000D1510\"\n      },\n      \"srvQty\": 1,\n      \"isDentalService\": \"0\",\n      \"toothId\": \"11\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "رادیوگرافی دندان",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/ws-dentist-base/find-dentist-service-name-without-tooth/{{serviceGroup}}",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "ws-dentist-base",
+                    "find-dentist-service-name-without-tooth",
+                    "{{serviceGroup}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "نسخه ارجاع",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"prescType\": {\n    \"prescTypeId\": 7\n  },\n  \"prescDate\": \"14050526\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"comments\": \"{{comments}}\",\n  \"expireDate\": \"14050414\",\n  \"clientId\": \"{{clientId}}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"01\"\n        },\n        \"srvCode\": \"00007\"\n      },\n      \"srvQty\": 50,\n      \"timesAday\": {\n        \"drugAmntId\": 174\n      },\n      \"repeat\": null,\n      \"dateDO\": null,\n      \"drugInstruction\": {\n        \"drugInstId\": 61\n      },\n      \"dose\": 14\n    }\n  ],\n  \"noteDetailsReferralList\": [\n    {\n      \"docSpecReferred\": {\n        \"specCode\": \"00118\"\n      },\n      \"icd10s\": [\n        {\n          \"icdId\": \"W76.80\"\n        }\n      ],\n      \"complaints\": [\n        {\n          \"id\": \"164237002\"\n        }\n      ],\n      \"message\": \"{{message}}\",\n      \"referralHijriDate\": \"14050601\",\n      \"quantity\": 3\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "نسخه رادیوتراپی",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"mobile\": \"{{mobile}}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"14030723\",\n  \"expireDate\": \"14030102\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{clientId}}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"8\"\n        },\n        \"srvCode\": \"0000705290\"\n      },\n      \"srvQty\": 1,\n      \"dateDo\": \"14030823\"\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"8\"\n        },\n        \"srvCode\": \"0000705300\"\n      },\n      \"srvQty\": 1\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"8\"\n        },\n        \"srvCode\": \"0000705325\"\n      },\n      \"srvQty\": 1\n    }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "نسخه بازخورد",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"prescType\": {\n    \"prescTypeId\": 8\n  },\n  \"prescDate\": \"14050520\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"expireDate\": \"14031203\",\n  \"noteDetailEprscs\": [],\n  \"referralFeedbackList\": [\n    {\n      \"questionId\": 1,\n      \"answerId\": {\n        \"drugAnswerId\": 100\n      },\n      \"comments\": \"{{comments}}\"\n    },\n    {\n      \"questionId\": 2,\n      \"answerId\": {\n        \"drugAnswerId\": 101\n      },\n      \"comments\": \"\"\n    },\n    {\n      \"questionId\": 3,\n      \"answerId\": {\n        \"drugAnswerId\": 101\n      },\n      \"comments\": \"\"\n    },\n    {\n      \"questionId\": 4,\n      \"answerId\": {\n        \"drugAnswerId\": 101\n      },\n      \"comments\": \"\"\n    },\n    {\n      \"questionId\": 5,\n      \"answerId\": {\n        \"drugAnswerId\": 100\n      },\n      \"comments\": \"{{comments}}\"\n    }\n  ],\n  \"referralFeedbackId\": 0,\n  \"comments\": \"{{comments}}\",\n  \"clientId\": \"{{clientId}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "نسخه ویزیت",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"mobile\": \"{{mobile}}\",\n  \"prescType\": {\n    \"prescTypeId\": 3\n  },\n  \"prescDate\": \"14031121\",\n  \"expireDate\": \"14021203\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"clientId\": \"{{clientId}}\",\n  \"comments\": \"\",\n  \"noteDetailEprscs\": []\n}"
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "نسخه رادیولوژی",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"mobile\": \"{{mobile}}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"14050514\",\n  \"expireDate\": \"14020903\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{clientId}}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"3\"\n        },\n        \"srvCode\": \"036554-400\"\n      },\n      \"srvQty\": 1\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"3\"\n        },\n        \"srvCode\": \"036642-700\"\n      },\n      \"srvQty\": 1\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"3\"\n        },\n        \"srvCode\": \"036700-300\"\n      },\n      \"srvQty\": 1\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "https://ep-test.tamin.ir/api/v2/ep/{{prescriptionHeaderId}}/{{doctorNationalCode}}/{{medicalCouncilNumber}}/detail",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/ep/{{prescriptionHeaderId}}/{{doctorNationalCode}}/{{medicalCouncilNumber}}/detail",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "ep",
+                    "{{prescriptionHeaderId}}",
+                    "{{doctorNationalCode}}",
+                    "{{medicalCouncilNumber}}",
+                    "detail"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "فراخوانی نسخه",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/ep/{{prescriptionHeaderId}}/{{doctorNationalCode}}/{{medicalCouncilNumber}}/detail",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "ep",
+                    "{{prescriptionHeaderId}}",
+                    "{{doctorNationalCode}}",
+                    "{{medicalCouncilNumber}}",
+                    "detail"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "نسخه آزمایشگاه",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"mobile\": \"{{mobile}}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"14050511\",\n  \"expireDate\": \"14050517\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"clientId\": \"{{clientId}}\",\n  \"comments\": \"\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"02\"\n        },\n        \"srvCode\": \"807135-307\",\n        \"parTarefGrp\": {\n          \"parGrpCode\": \"001\"\n        }\n      },\n      \"srvQty\": 3,\n      \"repeat\": \"\",\n      \"dateDO\": \"\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "نسخه دیالیز",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"mobile\": \"{{mobile}}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"14050317\",\n  \"expireDate\": \"14030102\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{clientId}}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"15\"\n        },\n        \"srvCode\": \"0000900145\"\n      },\n      \"srvQty\": 1\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "نسخه خدمت ارجاعی",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"mobile\": \"{{mobile}}\",\n  \"prescType\": {\n    \"prescTypeId\": 6\n  },\n  \"prescDate\": \"14050214\",\n  \"expireDate\": \"14021203\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"clientId\": \"{{clientId}}\",\n  \"comments\": \"\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"17\"\n        },\n        \"srvCode\": \"0000204555\"\n      },\n      \"isDentalService\": \"0\",\n      \"srvQty\": 1\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "remove",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/ep/{{prescriptionHeaderId}}/{{doctorNationalCode}}/{{medicalCouncilNumber}}",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "ep",
+                    "{{prescriptionHeaderId}}",
+                    "{{doctorNationalCode}}",
+                    "{{medicalCouncilNumber}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "واکشی خدمات ارجاعی",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/ep/{{pathValue1}}/{{pathValue2}}/{{pathValue3}}/{{pathValue4}}/detail",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "ep",
+                    "{{pathValue1}}",
+                    "{{pathValue2}}",
+                    "{{pathValue3}}",
+                    "{{pathValue4}}",
+                    "detail"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "استحقاق درمان",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/patients/deserve-info/{{doctorNationalCode}}/{{siamId}}/{{medicalCouncilNumber}}/{{patientNationalCode}}",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "patients",
+                    "deserve-info",
+                    "{{doctorNationalCode}}",
+                    "{{siamId}}",
+                    "{{medicalCouncilNumber}}",
+                    "{{patientNationalCode}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\n  {\n    \"srvId\": {\n      \"srvType\": {\n        \"srvType\": \"01\"\n      },\n      \"srvCode\": \"62699\"\n    },\n    \"srvQty\": 50,\n    \"timesAday\": {\n      \"drugAmntId\": 174\n    },\n    \"repeat\": \"2\",\n    \"dateDO\": \"14021202\",\n    \"drugInstruction\": {\n      \"drugInstId\": 61\n    },\n    \"dose\": 14\n  }\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/ep/update/{{prescriptionHeaderId}}/{{doctorNationalCode}}/{{medicalCouncilNumber}}",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "ep",
+                    "update",
+                    "{{prescriptionHeaderId}}",
+                    "{{doctorNationalCode}}",
+                    "{{medicalCouncilNumber}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "نسخه اوتیسم",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"mobile\": \"{{mobile}}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"14030723\",\n  \"expireDate\": \"14030102\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{clientId}}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"19\"\n        },\n        \"srvCode\": \"900096-000\"\n      },\n      \"srvQty\": 1,\n      \"dateDo\": \"14030823\"\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"19\"\n        },\n        \"srvCode\": \"0000900125\"\n      },\n      \"srvQty\": 1\n    }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "نسخه آنژیوگرافی",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"mobile\": \"{{mobile}}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"14030723\",\n  \"expireDate\": \"14030102\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{clientId}}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"11\"\n        },\n        \"srvCode\": \"0000137204\"\n      },\n      \"srvQty\": 1,\n      \"dateDo\": \"14030823\"\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"11\"\n        },\n        \"srvCode\": \"0000136000\"\n      },\n      \"srvQty\": 1\n    }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "نسخه سی تی اسکن",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"mobile\": \"{{mobile}}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"14050422\",\n  \"expireDate\": \"14030921\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{clientId}}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"5\"\n        },\n        \"srvCode\": \"042282-400\"\n      },\n      \"srvQty\": 1\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"5\"\n        },\n        \"srvCode\": \"036267-300\"\n      },\n      \"srvQty\": 1\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"5\"\n        },\n        \"srvCode\": \"036514-800\"\n      },\n      \"srvQty\": 1,\n      \"dateDO\": \"14030821\"\n    }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "نسخه شیمی درمانی",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"mobile\": \"{{mobile}}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"14030723\",\n  \"expireDate\": \"14030102\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{clientId}}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"20\"\n        },\n        \"srvCode\": \"0000705445\"\n      },\n      \"srvQty\": 1,\n      \"dateDo\": \"14030823\"\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"20\"\n        },\n        \"srvCode\": \"0000705455\"\n      },\n      \"srvQty\": 1\n    }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "دندانپزشکی مربوط به دندان",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"mobile\": \"{{mobile}}\",\n  \"prescType\": {\n    \"prescTypeId\": 5\n  },\n  \"prescDate\": \"14050324\",\n  \"expireDate\": \"14021203\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"clientId\": \"{{clientId}}\",\n  \"comments\": \"\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"17\"\n        },\n        \"srvCode\": \"046386-901\"\n      },\n      \"srvQty\": 1,\n      \"isDentalService\": \"1\",\n      \"toothId\": \"11\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "نسخه دندانپزسکی بدون دندان",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient\": \"{{patient}}\",\n  \"mobile\": \"{{mobile}}\",\n  \"prescType\": {\n    \"prescTypeId\": 5\n  },\n  \"prescDate\": \"14030722\",\n  \"expireDate\": \"14021203\",\n  \"docId\": \"{{docId}}\",\n  \"docMobileNo\": \"{{docMobileNo}}\",\n  \"docNationalCode\": \"{{docNationalCode}}\",\n  \"clientId\": \"{{clientId}}\",\n  \"comments\": \"\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"17\"\n        }\n      },\n      \"srvQty\": 1,\n      \"isDentalService\": \"0\"\n    }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "SendEpresc"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "سرویس های پایه",
+          "item": [
+            {
+              "name": "https://ep-test.tamin.ir/api/referral-feedback/answer-list",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/referral-feedback/answer-list",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "referral-feedback",
+                    "answer-list"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "ws-service-type",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/ws-service-type",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "ws-service-type"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "طرح درمان",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/ws-ph-plan",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "ws-ph-plan"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "diagnosis",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/icd10/getAll",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "icd10",
+                    "getAll"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "انواع بیماری",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/ws-ph-illness",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "ws-ph-illness"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "https://ep-test.tamin.ir/api/referral-feedback/question-list",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/referral-feedback/question-list",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "referral-feedback",
+                    "question-list"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "مقادیر مصرف",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/ws-drug-amount",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "ws-drug-amount"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "خدمات",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/ws-services?serviceType=02",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "ws-services"
+                  ],
+                  "query": [
+                    {
+                      "key": "serviceType",
+                      "value": "02"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "انواع نسخه",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/ws-prescription-type",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "ws-prescription-type"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "زمان مصرف",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/ws-drug-instruction",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "ws-drug-instruction"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "ws-par-taref",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/v2/ws-par-taref",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "v2",
+                    "ws-par-taref"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "specials",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/specials",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "specials"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "complaint",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": []
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "followRedirects": true,
+                "disableUrlEncoding": false,
+                "disableCookies": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://ep-test.tamin.ir/api/complaint",
+                  "protocol": "https",
+                  "host": [
+                    "ep-test",
+                    "tamin",
+                    "ir"
+                  ],
+                  "path": [
+                    "api",
+                    "complaint"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "https://ep-test.tamin.ir/api/referral-feedback/question-list",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": []
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": true,
+            "disableUrlEncoding": false,
+            "disableCookies": false
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://ep-test.tamin.ir/api/referral-feedback/question-list",
+              "protocol": "https",
+              "host": [
+                "ep-test",
+                "tamin",
+                "ir"
+              ],
+              "path": [
+                "api",
+                "referral-feedback",
+                "question-list"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

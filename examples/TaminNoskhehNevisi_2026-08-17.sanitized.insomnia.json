@@ -1,0 +1,1996 @@
+{
+  "_type": "export",
+  "__export_format": 3,
+  "__export_date": "2026-08-17T10:24:33.770Z",
+  "__export_source": "insomnia.desktop.app:v6.3.2",
+  "resources": [
+    {
+      "_id": "wrk_2079b1028d9b4b4e98367f4cbecfd879",
+      "created": 1777980960489,
+      "description": "Contract examples. Supply your own authorized pilot values.",
+      "modified": 1777980960489,
+      "name": "Tamin e-prescription (sanitized)",
+      "parentId": null,
+      "_type": "workspace"
+    },
+    {
+      "_id": "env_00a5a9021a224a4cbf30cc80705678bc",
+      "color": null,
+      "created": 1777980960528,
+      "data": {},
+      "isPrivate": false,
+      "metaSortKey": 1777980960528,
+      "modified": 1777980960528,
+      "name": "New Environment",
+      "parentId": "wrk_2079b1028d9b4b4e98367f4cbecfd879",
+      "_type": "environment"
+    },
+    {
+      "_id": "jar_9ead4799cbec42ddad988a3166888e84",
+      "cookies": [],
+      "created": 1777980960538,
+      "modified": 1786956095068,
+      "name": "Default Jar",
+      "parentId": "wrk_2079b1028d9b4b4e98367f4cbecfd879",
+      "_type": "cookie_jar"
+    },
+    {
+      "_id": "fld_7fe1f56655d84482aebc8fa49cba67c9",
+      "created": 1777980980074,
+      "description": "",
+      "environment": {},
+      "metaSortKey": -1777273387144.5,
+      "modified": 1777980981425,
+      "name": "نسخه نویسی",
+      "parentId": "wrk_2079b1028d9b4b4e98367f4cbecfd879",
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_18efcd5c060b483487805322229cb38c",
+      "created": 1777980994411,
+      "description": "",
+      "environment": {},
+      "metaSortKey": -1777273474334,
+      "modified": 1777980994516,
+      "name": "TaminToken2",
+      "parentId": "wrk_2079b1028d9b4b4e98367f4cbecfd879",
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_a70d083fc4b849a29d696f2d469d7cd4",
+      "created": 1777980980084,
+      "description": "",
+      "environment": {},
+      "metaSortKey": -1777273386269,
+      "modified": 1777980980084,
+      "name": "سرویس های پایه",
+      "parentId": "fld_7fe1f56655d84482aebc8fa49cba67c9",
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "created": 1777980980383,
+      "description": "",
+      "environment": {},
+      "metaSortKey": -1777273387137,
+      "modified": 1777980980383,
+      "name": "NoskheNevisi",
+      "parentId": "fld_7fe1f56655d84482aebc8fa49cba67c9",
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_81c8bd856df842ada165cde7bf4e4dea",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1786440208798,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1786440208798,
+      "method": "GET",
+      "modified": 1786440221827,
+      "name": "01 GET /api/referral-feedback/question-list",
+      "parameters": [],
+      "parentId": "fld_7fe1f56655d84482aebc8fa49cba67c9",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/referral-feedback/question-list",
+      "_type": "request"
+    },
+    {
+      "_id": "req_475332132c294e2b8599e168fc5c20ca",
+      "authentication": {},
+      "body": {
+        "mimeType": "application/x-www-form-urlencoded",
+        "params": [
+          {
+            "id": "pair_a5c5a42e0bbb4c29b51fcbc54bde2a4d",
+            "name": "code",
+            "value": "{{ code }}"
+          },
+          {
+            "id": "pair_2664b0488aa84936a46b394c9d535155",
+            "name": "code_verifier",
+            "value": "{{ code_verifier }}"
+          },
+          {
+            "id": "pair_dc1496d955b3412caca499a43540690f",
+            "name": "grant_type",
+            "value": "authorization_code"
+          },
+          {
+            "id": "pair_314a6711c23e4e93b0e2278143f3dccf",
+            "name": "client_id",
+            "value": "{{ client_id }}"
+          },
+          {
+            "id": "pair_82b18dcaa5044554906dfb396cbffa2d",
+            "name": "redirect_uri",
+            "value": "{{ redirect_uri }}"
+          }
+        ]
+      },
+      "created": 1777980994420,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/x-www-form-urlencoded"
+        }
+      ],
+      "isPrivate": false,
+      "metaSortKey": -1777273561432,
+      "method": "POST",
+      "modified": 1786949735898,
+      "name": "02 POST /auth/server/token",
+      "parameters": [],
+      "parentId": "fld_18efcd5c060b483487805322229cb38c",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://account-pilot.tamin.ir/auth/server/token",
+      "_type": "request"
+    },
+    {
+      "_id": "req_29fcc5a7a4ee4ebbbc7236671fd39505",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980994482,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273561467,
+      "method": "GET",
+      "modified": 1786946603647,
+      "name": "03 GET /auth/server/authorize",
+      "parameters": [
+        {
+          "id": "pair_e962148af08e441d92a6a7d8bf147cc6",
+          "name": "",
+          "value": ""
+        }
+      ],
+      "parentId": "fld_18efcd5c060b483487805322229cb38c",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://account-pilot.tamin.ir/auth/server/authorize?redirect_uri={{ redirect_uri }}&response_type=code&client_id={{ client_id }}&code_challenge={{ code_challenge }}&code_challenge_method=S256",
+      "_type": "request"
+    },
+    {
+      "_id": "req_34cb1545adff400fa130070b1131dfce",
+      "authentication": {},
+      "body": {
+        "mimeType": "application/x-www-form-urlencoded",
+        "params": [
+          {
+            "id": "pair_708f19c8104549cb82e9e098dfa9892d",
+            "name": "code",
+            "value": "{{ code }}"
+          },
+          {
+            "id": "pair_f14ee9c1c0a24ca785bab3d32712cca4",
+            "name": "code_verifier",
+            "value": "{{ code_verifier }}"
+          },
+          {
+            "id": "pair_b326fd2b87024ac7b0fa910e2ff3dad4",
+            "name": "grant_type",
+            "value": "authorization_code"
+          },
+          {
+            "id": "pair_a267b8b317294c22a12d735531f51a99",
+            "name": "client_id",
+            "value": "{{ client_id }}"
+          },
+          {
+            "id": "pair_709385e114f14f819e809fd60952236b",
+            "name": "redirect_uri",
+            "value": "{{ redirect_uri }}"
+          },
+          {
+            "id": "pair_65a931e17257441e9e96f43aad1d34ef",
+            "name": "audience",
+            "value": "{{ audience }}"
+          }
+        ]
+      },
+      "created": 1782201780319,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/x-www-form-urlencoded"
+        }
+      ],
+      "isPrivate": false,
+      "metaSortKey": -1777273561382,
+      "method": "POST",
+      "modified": 1786949856214,
+      "name": "04 POST /auth/server/v2/token",
+      "parameters": [],
+      "parentId": "fld_18efcd5c060b483487805322229cb38c",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://account-pilot.tamin.ir/auth/server/v2/token",
+      "_type": "request"
+    },
+    {
+      "_id": "req_aff99dd4b2354847912ca7b490cdd869",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1786436381062,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1786436381062,
+      "method": "GET",
+      "modified": 1786789847973,
+      "name": "05 GET /auth/signout",
+      "parameters": [
+        {
+          "id": "pair_55a254498ca44fc298192f60a3c75f12",
+          "name": "",
+          "value": ""
+        }
+      ],
+      "parentId": "fld_18efcd5c060b483487805322229cb38c",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://account-pilot.tamin.ir/auth/signout",
+      "_type": "request"
+    },
+    {
+      "_id": "req_6c4ed35b62ca4c77895ef5502c46306e",
+      "authentication": {},
+      "body": {},
+      "created": 1777980980092,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273385891,
+      "method": "GET",
+      "modified": 1777980980092,
+      "name": "06 GET /api/v2/ws-prescription-type",
+      "parameters": [],
+      "parentId": "fld_a70d083fc4b849a29d696f2d469d7cd4",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/ws-prescription-type",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ad4ef797ed6d41198d9197e56f163eea",
+      "authentication": {},
+      "body": {},
+      "created": 1777980980121,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273385926,
+      "method": "GET",
+      "modified": 1777980980121,
+      "name": "07 GET /api/v2/ws-ph-illness",
+      "parameters": [],
+      "parentId": "fld_a70d083fc4b849a29d696f2d469d7cd4",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/ws-ph-illness",
+      "_type": "request"
+    },
+    {
+      "_id": "req_779acf1846ab4dd4843ddbaeb1899118",
+      "authentication": {},
+      "body": {},
+      "created": 1777980980145,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273385960,
+      "method": "GET",
+      "modified": 1777980980145,
+      "name": "08 GET /api/v2/ws-ph-plan",
+      "parameters": [],
+      "parentId": "fld_a70d083fc4b849a29d696f2d469d7cd4",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/ws-ph-plan",
+      "_type": "request"
+    },
+    {
+      "_id": "req_94584d465c334c21a894b339258be853",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980980173,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386012,
+      "method": "GET",
+      "modified": 1786439235165,
+      "name": "09 GET /api/v2/ws-drug-instruction",
+      "parameters": [],
+      "parentId": "fld_a70d083fc4b849a29d696f2d469d7cd4",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/ws-drug-instruction",
+      "_type": "request"
+    },
+    {
+      "_id": "req_4722958c642647138696dca7c0aad020",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980980199,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386032,
+      "method": "GET",
+      "modified": 1786439137214,
+      "name": "10 GET /api/v2/ws-drug-amount",
+      "parameters": [],
+      "parentId": "fld_a70d083fc4b849a29d696f2d469d7cd4",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/ws-drug-amount",
+      "_type": "request"
+    },
+    {
+      "_id": "req_e35373068855475c860ea3d5b97708cd",
+      "authentication": {},
+      "body": {},
+      "created": 1777980980221,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386067,
+      "method": "GET",
+      "modified": 1780991183794,
+      "name": "11 GET /api/v2/ws-par-taref",
+      "parameters": [],
+      "parentId": "fld_a70d083fc4b849a29d696f2d469d7cd4",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/ws-par-taref",
+      "_type": "request"
+    },
+    {
+      "_id": "req_4470ae6719d24646bb1d0fa688141058",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980980242,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386112,
+      "method": "GET",
+      "modified": 1784010572997,
+      "name": "12 GET /api/v2/ws-service-type",
+      "parameters": [],
+      "parentId": "fld_a70d083fc4b849a29d696f2d469d7cd4",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/ws-service-type",
+      "_type": "request"
+    },
+    {
+      "_id": "req_651bdb1b2b334c7b852fcd93b63a311e",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980980260,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386136,
+      "method": "GET",
+      "modified": 1786439119699,
+      "name": "13 GET /api/v2/ws-services",
+      "parameters": [],
+      "parentId": "fld_a70d083fc4b849a29d696f2d469d7cd4",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/ws-services?serviceType={{ serviceType }}",
+      "_type": "request"
+    },
+    {
+      "_id": "req_c1d0ab88dd244d0e85ebe6bcaee5b377",
+      "authentication": {},
+      "body": {},
+      "created": 1777980980278,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386161,
+      "method": "GET",
+      "modified": 1785655343677,
+      "name": "14 GET /api/specials",
+      "parameters": [],
+      "parentId": "fld_a70d083fc4b849a29d696f2d469d7cd4",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/specials",
+      "_type": "request"
+    },
+    {
+      "_id": "req_97d307a8ea7945b5b62b345de87da1ea",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980980297,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386182,
+      "method": "GET",
+      "modified": 1786955818317,
+      "name": "15 GET /api/icd10/getAll",
+      "parameters": [],
+      "parentId": "fld_a70d083fc4b849a29d696f2d469d7cd4",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/icd10/getAll",
+      "_type": "request"
+    },
+    {
+      "_id": "req_795dac23e3614ab39d6113cb52f4f4b9",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980980316,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386231,
+      "method": "GET",
+      "modified": 1786955797952,
+      "name": "16 GET /api/complaint",
+      "parameters": [],
+      "parentId": "fld_a70d083fc4b849a29d696f2d469d7cd4",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/complaint",
+      "_type": "request"
+    },
+    {
+      "_id": "req_2b726b79c71c4f5e990ac267c75d09cf",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1786950872587,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1786950872587,
+      "method": "GET",
+      "modified": 1786952981737,
+      "name": "17 GET /api/referral-feedback/answer-list",
+      "parameters": [],
+      "parentId": "fld_a70d083fc4b849a29d696f2d469d7cd4",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/referral-feedback/answer-list",
+      "_type": "request"
+    },
+    {
+      "_id": "req_5e92bc381688491283f0496208013044",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1786951004074,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1786951004074,
+      "method": "GET",
+      "modified": 1786951121524,
+      "name": "18 GET /api/referral-feedback/question-list",
+      "parameters": [],
+      "parentId": "fld_a70d083fc4b849a29d696f2d469d7cd4",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/referral-feedback/question-list",
+      "_type": "request"
+    },
+    {
+      "_id": "fld_b28a6776962e4b55b9b46550d615a73a",
+      "created": 1777980980388,
+      "description": "",
+      "environment": {},
+      "metaSortKey": -1777887786596,
+      "modified": 1777980980388,
+      "name": "سرویس های دندانپزشکی",
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_a0177816d7484c749c4d3748285b6492",
+      "created": 1777980980451,
+      "description": "",
+      "environment": {},
+      "metaSortKey": -1777890802867,
+      "modified": 1777980980451,
+      "name": "سرویس های ارجاع",
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_47dac43644ac435da28e2dbdcd776fbd",
+      "created": 1777980980614,
+      "description": "",
+      "environment": {},
+      "metaSortKey": -1777900164943,
+      "modified": 1777980980614,
+      "name": "کارتابل پرستاری",
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_4be49e4448ba4429a05aef1bd7ab5a7e",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980980658,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386388,
+      "method": "GET",
+      "modified": 1777980980658,
+      "name": "19 GET /api/v2/ep/{{ pathValue1 }}/{{ pathValue2 }}/{{ pathValue3 }}/detail",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/ep/{{ pathValue1 }}/{{ pathValue2 }}/{{ pathValue3 }}/detail",
+      "_type": "request"
+    },
+    {
+      "_id": "req_b8bb5814554847aeac88e10b78a2c568",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980980676,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386410,
+      "method": "GET",
+      "modified": 1777980980676,
+      "name": "20 GET /api/v2/ep/{{ pathValue1 }}/{{ pathValue2 }}/{{ pathValue3 }}/{{ pathValue4 }}/detail",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/ep/{{ pathValue1 }}/{{ pathValue2 }}/{{ pathValue3 }}/{{ pathValue4 }}/detail",
+      "_type": "request"
+    },
+    {
+      "_id": "req_6efa35864358407b9729b5108da454b7",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980980695,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386429,
+      "method": "POST",
+      "modified": 1786438630564,
+      "name": "21 POST /api/v2/ep/{{ pathValue1 }}/{{ pathValue2 }}/{{ pathValue3 }}",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/ep/{{ pathValue1 }}/{{ pathValue2 }}/{{ pathValue3 }}",
+      "_type": "request"
+    },
+    {
+      "_id": "req_556687e61a244d109db2b561b021790a",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "[\n  {\n    \"srvId\": {\n      \"srvType\": {\n        \"srvType\": \"01\"\n      },\n      \"srvCode\": \"62699\"\n    },\n    \"srvQty\": 50,\n    \"timesAday\": {\n      \"drugAmntId\": 174\n    },\n    \"repeat\": \"2\",\n    \"dateDO\": \"{{ dateDO }}\",\n    \"drugInstruction\": {\n      \"drugInstId\": 61\n    },\n    \"dose\": 14\n  }\n]"
+      },
+      "created": 1777980980713,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "isPrivate": false,
+      "metaSortKey": -1777273386444,
+      "method": "POST",
+      "modified": 1786438589826,
+      "name": "22 POST /api/v2/ep/update/{{ pathValue1 }}/{{ pathValue2 }}/{{ pathValue3 }}",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/ep/update/{{ pathValue1 }}/{{ pathValue2 }}/{{ pathValue3 }}",
+      "_type": "request"
+    },
+    {
+      "_id": "req_331ba8b2b8074d37a3c75ade5e1f48e5",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"srvId\": {\n    \"srvType\": {\n      \"srvType\": \"17\"\n    },\n    \"srvCode\": \"0000840462\"\n  },\n  \"patientId\": \"{{ patientId }}\",\n  \"docId\": \"{{ docId }}\",\n  \"toothId\": \"12\",\n  \"allGridData\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"17\"\n        },\n        \"srvCode\": \"00000D1352\"\n      },\n      \"toothId\": \"12\"\n    }\n  ]\n}"
+      },
+      "created": 1777980980731,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "isPrivate": false,
+      "metaSortKey": -1777273386458,
+      "method": "POST",
+      "modified": 1786438431613,
+      "name": "23 POST /api/v2/check-rules-in-detail",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/check-rules-in-detail",
+      "_type": "request"
+    },
+    {
+      "_id": "req_262a1730ccd246d2a83e7652afb1ad25",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980980749,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386479,
+      "method": "GET",
+      "modified": 1786785145084,
+      "name": "24 GET /api/v2/ep/{{ pathValue1 }}/{{ pathValue2 }}/{{ pathValue3 }}/detail",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/ep/{{ pathValue1 }}/{{ pathValue2 }}/{{ pathValue3 }}/detail",
+      "_type": "request"
+    },
+    {
+      "_id": "req_deccfd10646744eebcd17ba0b1844462",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"mobile\": \"{{ mobile }}\",\n  \"prescType\": {\n    \"prescTypeId\": 6\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"clientId\": \"{{ clientId }}\",\n  \"comments\": \"\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"17\"\n        },\n        \"srvCode\": \"0000204555\"\n      },\n      \"isDentalService\": \"0\",\n      \"srvQty\": 1\n    }\n  ]\n}"
+      },
+      "created": 1777980980769,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "isPrivate": false,
+      "metaSortKey": -1777273386500,
+      "method": "POST",
+      "modified": 1780992506317,
+      "name": "25 POST /api/v2/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_03740568abf143cb893c8ad157f65bae",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"mobile\": \"{{ mobile }}\",\n  \"prescType\": {\n    \"prescTypeId\": 5\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"clientId\": \"{{ clientId }}\",\n  \"comments\": \"\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"17\"\n        },\n        \"srvCode\": \"0000204555\"\n      },\n      \"isDentalService\": \"0\",\n      \"srvQty\": 1\n    }\n  ]\n}"
+      },
+      "created": 1777980980789,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "isPrivate": false,
+      "metaSortKey": -1777273386522,
+      "method": "POST",
+      "modified": 1782044168819,
+      "name": "26 POST /api/v2/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_fe57cab39c0c4dc29c67851cfdfa7f61",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980980807,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386545,
+      "method": "GET",
+      "modified": 1786785141642,
+      "name": "27 GET /api/v2/patients/deserve-info/{{ pathValue1 }}/{{ pathValue2 }}/{{ pathValue3 }}/{{ pathValue4 }}",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/patients/deserve-info/{{ pathValue1 }}/{{ pathValue2 }}/{{ pathValue3 }}/{{ pathValue4 }}",
+      "_type": "request"
+    },
+    {
+      "_id": "req_d057c0aa32fa42f581c4705033c3d0d8",
+      "authentication": {},
+      "body": {
+        "mimeType": "",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"mobile\": \"{{ mobile }}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{ clientId }}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"20\"\n        },\n        \"srvCode\": \"0000705445\"\n      },\n      \"srvQty\": 1,\n      \"dateDo\": \"{{ dateDo }}\"\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"20\"\n        },\n        \"srvCode\": \"0000705455\"\n      },\n      \"srvQty\": 1\n    }\n  ]\n}"
+      },
+      "created": 1777980980825,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386580,
+      "method": "POST",
+      "modified": 1777980980825,
+      "name": "28 POST /api/v2/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_d8d9e5de13364752b33e7287b1a9152a",
+      "authentication": {},
+      "body": {
+        "mimeType": "",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"mobile\": \"{{ mobile }}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{ clientId }}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"8\"\n        },\n        \"srvCode\": \"0000705290\"\n      },\n      \"srvQty\": 1,\n      \"dateDo\": \"{{ dateDo }}\"\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"8\"\n        },\n        \"srvCode\": \"0000705300\"\n      },\n      \"srvQty\": 1\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"8\"\n        },\n        \"srvCode\": \"0000705325\"\n      },\n      \"srvQty\": 1\n    }\n  ]\n}"
+      },
+      "created": 1777980980844,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386595,
+      "method": "POST",
+      "modified": 1777980980844,
+      "name": "29 POST /api/v2/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_31b58598efe04540bee826612789fcdd",
+      "authentication": {},
+      "body": {
+        "mimeType": "",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"mobile\": \"{{ mobile }}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{ clientId }}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"7\"\n        },\n        \"srvCode\": \"024888-100\"\n      },\n      \"srvQty\": 1,\n      \"dateDo\": \"{{ dateDo }}\"\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"7\"\n        },\n        \"srvCode\": \"039818-000\"\n      },\n      \"srvQty\": 1\n    }\n  ]\n}"
+      },
+      "created": 1777980980862,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386613,
+      "method": "POST",
+      "modified": 1777980980862,
+      "name": "30 POST /api/v2/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_e80e6dbdfc944cde8f028a9bac702378",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"mobile\": \"{{ mobile }}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{ clientId }}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"15\"\n        },\n        \"srvCode\": \"0000900145\"\n      },\n      \"srvQty\": 1\n    }\n  ]\n}"
+      },
+      "created": 1777980980882,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "isPrivate": false,
+      "metaSortKey": -1777273386628,
+      "method": "POST",
+      "modified": 1780815332131,
+      "name": "31 POST /api/v2/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_cedbf017746349e7bb7c0f730f4a8ade",
+      "authentication": {},
+      "body": {
+        "mimeType": "",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"mobile\": \"{{ mobile }}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{ clientId }}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"19\"\n        },\n        \"srvCode\": \"900096-000\"\n      },\n      \"srvQty\": 1,\n      \"dateDo\": \"{{ dateDo }}\"\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"19\"\n        },\n        \"srvCode\": \"0000900125\"\n      },\n      \"srvQty\": 1\n    }\n  ]\n}"
+      },
+      "created": 1777980980903,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386642,
+      "method": "POST",
+      "modified": 1777980980903,
+      "name": "32 POST /api/v2/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_474321c6b72d422482dc69b7e1dc0551",
+      "authentication": {},
+      "body": {
+        "mimeType": "",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"mobile\": \"{{ mobile }}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{ clientId }}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"14\"\n        },\n        \"srvCode\": \"046383-600\"\n      },\n      \"srvQty\": 1,\n      \"dateDo\": \"{{ dateDo }}\"\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"14\"\n        },\n        \"srvCode\": \"700915-000\"\n      },\n      \"srvQty\": 1\n    }\n  ]\n}"
+      },
+      "created": 1777980980923,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386656,
+      "method": "POST",
+      "modified": 1782026307539,
+      "name": "33 POST /api/v2/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_90ca90cf8d5941f28751beafcc3b0ecf",
+      "authentication": {},
+      "body": {
+        "mimeType": "",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"mobile\": \"{{ mobile }}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{ clientId }}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"11\"\n        },\n        \"srvCode\": \"0000137204\"\n      },\n      \"srvQty\": 1,\n      \"dateDo\": \"{{ dateDo }}\"\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"11\"\n        },\n        \"srvCode\": \"0000136000\"\n      },\n      \"srvQty\": 1\n    }\n  ]\n}"
+      },
+      "created": 1777980980947,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386671,
+      "method": "POST",
+      "modified": 1782026309049,
+      "name": "34 POST /api/v2/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_57f5b411a1b14cdea4846f0674fe11e0",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {
+        "mimeType": "",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"mobile\": \"{{ mobile }}\",\n  \"prescType\": {\n    \"prescTypeId\": 3\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"clientId\": \"{{ clientId }}\",\n  \"comments\": \"\",\n  \"noteDetailEprscs\": []\n}"
+      },
+      "created": 1777980980967,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386685,
+      "method": "POST",
+      "modified": 1782026303879,
+      "name": "35 POST /api/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_e9073eff680e43378cc98703319e3790",
+      "authentication": {},
+      "body": {
+        "mimeType": "",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"mobile\": \"{{ mobile }}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{ clientId }}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"13\"\n        },\n        \"srvCode\": \"901694-000\"\n      },\n      \"srvQty\": 1,\n      \"illnessId\": \"2\",\n      \"planId\": \"1\",\n      \"dateDO\": \"{{ dateDO }}\"\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"13\"\n        },\n        \"srvCode\": \"901695-000\"\n      },\n      \"srvQty\": 1,\n      \"illnessId\": \"2\",\n      \"planId\": \"1,2\"\n    }\n  ]\n}"
+      },
+      "created": 1777980980990,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386700,
+      "method": "POST",
+      "modified": 1783507459848,
+      "name": "36 POST /api/v2/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_476ce9e4f6ce46788cc7b0d6c79af821",
+      "authentication": {},
+      "body": {},
+      "created": 1777980981010,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386715,
+      "method": "GET",
+      "modified": 1783934109915,
+      "name": "37 GET /api/ws-dentist-base/find-dentist-service-name-without-tooth/{{ pathValue1 }}",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/ws-dentist-base/find-dentist-service-name-without-tooth/{{ pathValue1 }}",
+      "_type": "request"
+    },
+    {
+      "_id": "req_e7477c77cd6b4c018e2715f392f28192",
+      "authentication": {},
+      "body": {
+        "mimeType": "",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"mobile\": \"{{ mobile }}\",\n  \"prescType\": {\n    \"prescTypeId\": 5\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"clientId\": \"{{ clientId }}\",\n  \"comments\": \"\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"17\"\n        }\n      },\n      \"srvQty\": 1,\n      \"isDentalService\": \"0\"\n    }\n  ]\n}"
+      },
+      "created": 1777980981032,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386732,
+      "method": "POST",
+      "modified": 1782026311113,
+      "name": "38 POST /api/v2/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_de168773cae746dc9401bc59c485da4e",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"mobile\": \"{{ mobile }}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{ clientId }}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"6\"\n        },\n        \"srvCode\": \"036226-900\"\n      },\n      \"srvQty\": 1\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"6\"\n        },\n        \"srvCode\": \"080504-400\"\n      },\n      \"srvQty\": 1\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"6\"\n        },\n        \"srvCode\": \"024587-800\"\n      },\n      \"srvQty\": 1,\n      \"dateDO\": \"{{ dateDO }}\"\n    }\n  ]\n}"
+      },
+      "created": 1777980981052,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "isPrivate": false,
+      "metaSortKey": -1777273386748,
+      "method": "POST",
+      "modified": 1785055255730,
+      "name": "39 POST /api/v2/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ce74bd0819b544fcb2be0c1184306f23",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {
+        "mimeType": "",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"mobile\": \"{{ mobile }}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{ clientId }}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"5\"\n        },\n        \"srvCode\": \"042282-400\"\n      },\n      \"srvQty\": 1\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"5\"\n        },\n        \"srvCode\": \"036267-300\"\n      },\n      \"srvQty\": 1\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"5\"\n        },\n        \"srvCode\": \"036514-800\"\n      },\n      \"srvQty\": 1,\n      \"dateDO\": \"{{ dateDO }}\"\n    }\n  ]\n}"
+      },
+      "created": 1777980981072,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386763,
+      "method": "POST",
+      "modified": 1783934092673,
+      "name": "40 POST /api/v2/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_196bca3f8aac4e5c8c94942cce353770",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"mobile\": \"{{ mobile }}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{ clientId }}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"4\"\n        },\n        \"srvCode\": \"025002-700\"\n      },\n      \"srvQty\": 2\n    }\n  ]\n}"
+      },
+      "created": 1777980981180,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "isPrivate": false,
+      "metaSortKey": -1777273386780,
+      "method": "POST",
+      "modified": 1778488854332,
+      "name": "41 POST /api/v2/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_2c0239e0ba354438978f0febfb1c1d49",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"mobile\": \"{{ mobile }}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"comments\": \"\",\n  \"clientId\": \"{{ clientId }}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"3\"\n        },\n        \"srvCode\": \"036554-400\"\n      },\n      \"srvQty\": 1\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"3\"\n        },\n        \"srvCode\": \"036642-700\"\n      },\n      \"srvQty\": 1\n    },\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"3\"\n        },\n        \"srvCode\": \"036700-300\"\n      },\n      \"srvQty\": 1\n    }\n  ]\n}"
+      },
+      "created": 1777980981209,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "isPrivate": false,
+      "metaSortKey": -1777273386793,
+      "method": "POST",
+      "modified": 1785919280624,
+      "name": "42 POST /api/v2/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_a29eb28a85274d82b93010cec0526d9e",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"mobile\": \"{{ mobile }}\",\n  \"prescType\": {\n    \"prescTypeId\": 2\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"clientId\": \"{{ clientId }}\",\n  \"comments\": \"\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"02\"\n        },\n        \"srvCode\": \"807135-307\",\n        \"parTarefGrp\": {\n          \"parGrpCode\": \"001\"\n        }\n      },\n      \"srvQty\": 3,\n      \"repeat\": \"\",\n      \"dateDO\": \"\"\n    }\n  ]\n}"
+      },
+      "created": 1777980981247,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "isPrivate": false,
+      "metaSortKey": -1777273386811,
+      "method": "POST",
+      "modified": 1786439255224,
+      "name": "43 POST /api/v2/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_6b5e1330bb68499299f857fa12cfb60a",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"prescType\": {\n    \"prescTypeId\": 8\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"noteDetailEprscs\": [],\n  \"referralFeedbackList\": [\n    {\n      \"questionId\": 1,\n      \"answerId\": {\n        \"drugAnswerId\": 100\n      },\n      \"comments\": \"{{ comments }}\"\n    },\n    {\n      \"questionId\": 2,\n      \"answerId\": {\n        \"drugAnswerId\": 101\n      },\n      \"comments\": \"\"\n    },\n    {\n      \"questionId\": 3,\n      \"answerId\": {\n        \"drugAnswerId\": 101\n      },\n      \"comments\": \"\"\n    },\n    {\n      \"questionId\": 4,\n      \"answerId\": {\n        \"drugAnswerId\": 101\n      },\n      \"comments\": \"\"\n    },\n    {\n      \"questionId\": 5,\n      \"answerId\": {\n        \"drugAnswerId\": 100\n      },\n      \"comments\": \"{{ comments }}\"\n    }\n  ],\n  \"referralFeedbackId\": \"{{ referralFeedbackId }}\",\n  \"comments\": \"{{ comments }}\",\n  \"clientId\": \"{{ clientId }}\"\n}"
+      },
+      "created": 1777980981292,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "isPrivate": false,
+      "metaSortKey": -1777273386831,
+      "method": "POST",
+      "modified": 1786955551910,
+      "name": "44 POST /api/v2/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_996f1a436a9a4d648ce85c95a7fce3b9",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"prescType\": {\n    \"prescTypeId\": 7\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"comments\": \"{{ comments }}\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"clientId\": \"{{ clientId }}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"01\"\n        },\n        \"srvCode\": \"00007\"\n      },\n      \"srvQty\": 50,\n      \"timesAday\": {\n        \"drugAmntId\": 174\n      },\n      \"repeat\": null,\n      \"dateDO\": null,\n      \"drugInstruction\": {\n        \"drugInstId\": 61\n      },\n      \"dose\": 14\n    }\n  ],\n  \"noteDetailsReferralList\": [\n    {\n      \"docSpecReferred\": {\n        \"specCode\": \"00118\"\n      },\n      \"icd10s\": [\n        {\n          \"icdId\": \"W76.80\"\n        }\n      ],\n      \"complaints\": [\n        {\n          \"id\": \"{{ id }}\"\n        }\n      ],\n      \"message\": \"{{ message }}\",\n      \"referralHijriDate\": \"{{ referralHijriDate }}\",\n      \"quantity\": 3\n    }\n  ]\n}"
+      },
+      "created": 1777980981321,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "isPrivate": false,
+      "metaSortKey": -1777273386876,
+      "method": "POST",
+      "modified": 1786956053547,
+      "name": "45 POST /api/v2/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_b18b810da2b74441a16319d9960212a3",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"mobile\": \"{{ mobile }}\",\n  \"prescType\": {\n    \"prescTypeId\": 1\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"comments\": \"\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"clientId\": \"{{ clientId }}\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"01\"\n        },\n        \"srvCode\": \"00007\"\n      },\n      \"srvQty\": 50,\n      \"timesAday\": {\n        \"drugAmntId\": 174\n      },\n      \"repeat\": null,\n      \"dateDO\": null,\n      \"drugInstruction\": {\n        \"drugInstId\": 61\n      },\n      \"dose\": 14\n    }\n  ]\n}"
+      },
+      "created": 1777980981351,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "isPrivate": false,
+      "metaSortKey": -1777273386912,
+      "method": "POST",
+      "modified": 1786784547708,
+      "name": "46 POST /api/v2/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_277c3beb04184ff2825b034b1e582924",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"mobile\": \"{{ mobile }}\",\n  \"prescType\": {\n    \"prescTypeId\": 5\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"clientId\": \"{{ clientId }}\",\n  \"comments\": \"\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"17\"\n        },\n        \"srvCode\": \"046386-901\"\n      },\n      \"srvQty\": 1,\n      \"isDentalService\": \"1\",\n      \"toothId\": \"11\"\n    }\n  ]\n}"
+      },
+      "created": 1777980981375,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "isPrivate": false,
+      "metaSortKey": -1777273386740,
+      "method": "POST",
+      "modified": 1781414056742,
+      "name": "47 POST /api/v2/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_d3972b04ba6c4bbf933a5a7b76d822ca",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980981398,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777900464755,
+      "method": "GET",
+      "modified": 1783491410967,
+      "name": "48 GET /api/v2/ep/{{ pathValue1 }}/{{ pathValue2 }}/{{ pathValue3 }}/{{ pathValue4 }}/detail",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/ep/{{ pathValue1 }}/{{ pathValue2 }}/{{ pathValue3 }}/{{ pathValue4 }}/detail",
+      "_type": "request"
+    },
+    {
+      "_id": "req_f8bed843f8ec4c20aa54fe631390ab03",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1780815475591,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "isPrivate": false,
+      "metaSortKey": -1780815475591,
+      "method": "GET",
+      "modified": 1782110735974,
+      "name": "49 GET /api/Clinic/Prescription/DeviceMark",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://darmanapi.tamin.ir/api/Clinic/Prescription/DeviceMark?clinicID={{ clinicID }}",
+      "_type": "request"
+    },
+    {
+      "_id": "req_c2eae08e091040d2b1bd38894b6ce3af",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1780815906274,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "isPrivate": false,
+      "metaSortKey": -1780815906274,
+      "method": "GET",
+      "modified": 1782110731377,
+      "name": "50 GET /api/ParaClinic/ParaEPresc/RequestList",
+      "parameters": [
+        {
+          "id": "pair_2ffe9ef185264198abfe173955e02ecb",
+          "name": "parID",
+          "value": "{{ parID }}"
+        },
+        {
+          "id": "pair_948d5548732a4704abe0cb24eb96b990",
+          "name": "patientNationalCode",
+          "value": "{{ patientNationalCode }}"
+        },
+        {
+          "id": "pair_78331a0c051e47e78bb3aa29018c2f12",
+          "name": "trackingCode",
+          "value": "{{ trackingCode }}"
+        }
+      ],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://darmanapi.tamin.ir/api/ParaClinic/ParaEPresc/RequestList",
+      "_type": "request"
+    },
+    {
+      "_id": "req_7d5b086bbe6b4f01a9f07eb013667cfa",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"patient\": \"{{ patient }}\",\n  \"mobile\": \"{{ mobile }}\",\n  \"prescType\": {\n    \"prescTypeId\": 5\n  },\n  \"prescDate\": \"{{ prescDate }}\",\n  \"expireDate\": \"{{ expireDate }}\",\n  \"docId\": \"{{ docId }}\",\n  \"docMobileNo\": \"{{ docMobileNo }}\",\n  \"docNationalCode\": \"{{ docNationalCode }}\",\n  \"clientId\": \"{{ clientId }}\",\n  \"comments\": \"\",\n  \"noteDetailEprscs\": [\n    {\n      \"srvId\": {\n        \"srvType\": {\n          \"srvType\": \"17\"\n        },\n        \"srvCode\": \"00000D1510\"\n      },\n      \"srvQty\": 1,\n      \"isDentalService\": \"0\",\n      \"toothId\": \"11\"\n    }\n  ]\n}"
+      },
+      "created": 1781413414044,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "isPrivate": false,
+      "metaSortKey": -1777273386723.5,
+      "method": "POST",
+      "modified": 1781413745602,
+      "name": "51 POST /api/v2/SendEpresc",
+      "parameters": [],
+      "parentId": "fld_fa732801f72044dbb0f74dc67c60f2fe",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/SendEpresc",
+      "_type": "request"
+    },
+    {
+      "_id": "req_f00fe8839564426e93a7f6985778c793",
+      "authentication": {},
+      "body": {},
+      "created": 1777980980393,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777735398311.5,
+      "method": "GET",
+      "modified": 1781414014201,
+      "name": "52 GET /api/v2/ws-dentist-base/find-dentist-service-name-by-tooth/{{ pathValue1 }}/{{ pathValue2 }}/{{ pathValue3 }}",
+      "parameters": [],
+      "parentId": "fld_b28a6776962e4b55b9b46550d615a73a",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/ws-dentist-base/find-dentist-service-name-by-tooth/{{ pathValue1 }}/{{ pathValue2 }}/{{ pathValue3 }}",
+      "_type": "request"
+    },
+    {
+      "_id": "req_c05828a54e3b4804b1e9ab37fa60fd0a",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"srvId\": {\n    \"srvType\": {\n      \"srvType\": \"17\"\n    },\n    \"srvCode\": \"0000840462\"\n  },\n  \"patientId\": \"{{ patientId }}\",\n  \"docId\": \"{{ docId }}\",\n  \"toothId\": \"22\"\n}"
+      },
+      "created": 1777980980412,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "isPrivate": false,
+      "metaSortKey": -1777890209743,
+      "method": "POST",
+      "modified": 1777980980412,
+      "name": "53 POST /api/v2/check-rules-in-detail",
+      "parameters": [],
+      "parentId": "fld_b28a6776962e4b55b9b46550d615a73a",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/check-rules-in-detail",
+      "_type": "request"
+    },
+    {
+      "_id": "req_52e07a522b114fbcaab07de964a790f4",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980980432,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777890209693,
+      "method": "GET",
+      "modified": 1781413827520,
+      "name": "54 GET /api/v2/ws-dentist-base/find-dentist-service-name-without-tooth/{{ pathValue1 }}",
+      "parameters": [],
+      "parentId": "fld_b28a6776962e4b55b9b46550d615a73a",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/ws-dentist-base/find-dentist-service-name-without-tooth/{{ pathValue1 }}",
+      "_type": "request"
+    },
+    {
+      "_id": "req_c2499347e874470f9d8e15b0ea78623a",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980980460,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386809,
+      "method": "GET",
+      "modified": 1786960664797,
+      "name": "55 GET /api/v2/ep/findNoteReferral/{{ pathValue1 }}/{{ pathValue2 }}/{{ pathValue3 }}",
+      "parameters": [],
+      "parentId": "fld_a0177816d7484c749c4d3748285b6492",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/ep/findNoteReferral/{{ pathValue1 }}/{{ pathValue2 }}/{{ pathValue3 }}",
+      "_type": "request"
+    },
+    {
+      "_id": "req_003c9e341d1b440d8f5daab4aca84c67",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980980480,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "isPrivate": false,
+      "metaSortKey": -1777273386859,
+      "method": "GET",
+      "modified": 1786956921693,
+      "name": "56 GET /api/v2/referral/count/{{ pathValue1 }}/{{ pathValue2 }}",
+      "parameters": [],
+      "parentId": "fld_a0177816d7484c749c4d3748285b6492",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/referral/count/{{ pathValue1 }}/{{ pathValue2 }}",
+      "_type": "request"
+    },
+    {
+      "_id": "req_3bbffa732ddd4136986b793ad1d21b08",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980980498,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386759,
+      "method": "GET",
+      "modified": 1786440004755,
+      "name": "57 GET /api/v2/ep/findNoteReferral/{{ pathValue1 }}/{{ pathValue2 }}",
+      "parameters": [],
+      "parentId": "fld_a0177816d7484c749c4d3748285b6492",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/ep/findNoteReferral/{{ pathValue1 }}/{{ pathValue2 }}",
+      "_type": "request"
+    },
+    {
+      "_id": "req_fe5a98cac160452a81e6aa041d3fce26",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980980517,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386709,
+      "method": "GET",
+      "modified": 1777980980517,
+      "name": "58 GET /api/v2/referral/referredList/{{ pathValue1 }}",
+      "parameters": [],
+      "parentId": "fld_a0177816d7484c749c4d3748285b6492",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/referral/referredList/{{ pathValue1 }}",
+      "_type": "request"
+    },
+    {
+      "_id": "req_3032be0943aa4883941c9d635867a072",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980980537,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386659,
+      "method": "GET",
+      "modified": 1786440006787,
+      "name": "59 GET /api/cartablenoteDetailsReferral/{{ pathValue1 }}/{{ pathValue2 }}/{{ pathValue3 }}",
+      "parameters": [],
+      "parentId": "fld_a0177816d7484c749c4d3748285b6492",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/cartablenoteDetailsReferral/{{ pathValue1 }}/{{ pathValue2 }}/{{ pathValue3 }}",
+      "_type": "request"
+    },
+    {
+      "_id": "req_6b792cd735db422ea69f47e7eab91b21",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980980555,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386609,
+      "method": "GET",
+      "modified": 1786440102218,
+      "name": "60 GET /api/noteDetailsReferral/forward/{{ pathValue1 }}",
+      "parameters": [],
+      "parentId": "fld_a0177816d7484c749c4d3748285b6492",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/noteDetailsReferral/forward/{{ pathValue1 }}",
+      "_type": "request"
+    },
+    {
+      "_id": "req_6819ddb7f8744e759cfafbd630fdbed5",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980980575,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386559,
+      "method": "GET",
+      "modified": 1784095374072,
+      "name": "61 GET /api/noteDetailsReferral/noteheads/{{ pathValue1 }}/{{ pathValue2 }}",
+      "parameters": [],
+      "parentId": "fld_a0177816d7484c749c4d3748285b6492",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/noteDetailsReferral/noteheads/{{ pathValue1 }}/{{ pathValue2 }}",
+      "_type": "request"
+    },
+    {
+      "_id": "req_63a2fabc41e343d6850ad0a43c66ebd8",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ access_token }}"
+      },
+      "body": {},
+      "created": 1777980980593,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777273386509,
+      "method": "GET",
+      "modified": 1777980980593,
+      "name": "62 GET /api/v2/referral/count/{{ pathValue1 }}",
+      "parameters": [],
+      "parentId": "fld_a0177816d7484c749c4d3748285b6492",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/referral/count/{{ pathValue1 }}",
+      "_type": "request"
+    },
+    {
+      "_id": "req_9d81906bfbf34be8bbffe25690e15d66",
+      "authentication": {},
+      "body": {},
+      "created": 1777980980620,
+      "description": "",
+      "headers": [],
+      "isPrivate": false,
+      "metaSortKey": -1777900180078,
+      "method": "GET",
+      "modified": 1777980980620,
+      "name": "63 GET /api/v2/cartable-nurse/get-all/{siamId}/{nationalCode}",
+      "parameters": [],
+      "parentId": "fld_47dac43644ac435da28e2dbdcd776fbd",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/api/v2/cartable-nurse/get-all/{siamId}/{nationalCode}",
+      "_type": "request"
+    },
+    {
+      "_id": "req_127f53b852174500bee7d9110ca2543b",
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"noteDetailsEprscIds\": [\n    \"{{ noteDetailsEprscIds }}\"\n  ],\n  \"nurseNationalCode\": \"{{ nurseNationalCode }}\",\n  \"siamId\": \"{{ siamId }}\"\n}"
+      },
+      "created": 1777980980639,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "isPrivate": false,
+      "metaSortKey": -1777900180028,
+      "method": "POST",
+      "modified": 1777980980639,
+      "name": "64 POST /ep/api/v2/cartable-nurse/save",
+      "parameters": [],
+      "parentId": "fld_47dac43644ac435da28e2dbdcd776fbd",
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingMaxTimelineDataSize": 1000,
+      "settingRebuildPath": true,
+      "settingSendCookies": false,
+      "settingStoreCookies": false,
+      "url": "https://ep-test.tamin.ir/ep/api/v2/cartable-nurse/save",
+      "_type": "request"
+    }
+  ]
+}
